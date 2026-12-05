@@ -355,18 +355,155 @@ fig.update_layout(plot_bgcolor="white",paper_bgcolor="white")
 
 
 ### To display the Flash Policy in the game
+def display_Flash_Policy(state,policy_pi):
+    # row 0 
+
+    if state==0:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=0.48, y=2.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=0.48, y=2.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=0.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=0.48, y=2.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+            
+    if state==1:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=1.48, y=2.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=1.48, y=2.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=1.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=1.48, y=2.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+            
+    if state==2:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=2.48, y=2.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=2.48, y=2.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=2.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=2.48, y=2.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+       
+            
+    # row 1
+    if state==4:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=0.48, y=1.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=0.48, y=1.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=0.48, y=1.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=0.48, y=1.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+   
+    if state==6:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=2.48, y=1.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=2.48, y=1.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=2.48, y=1.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=2.48, y=1.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+              
+        
+    # row 2
+    if state==8:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=0.48, y=0.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=0.48, y=0.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=0.48, y=0.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=0.48, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+     
+    if state==9:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=1.48, y=0.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=1.48, y=0.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=1.48, y=0.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=1.48, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+   
+    if state==10:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=2.49, y=0.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=2.49, y=0.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=2.49, y=0.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=2.49, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+  
+    if state==11:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=3.49, y=0.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=3.49, y=0.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=3.49, y=0.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=3.49, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+                        
 # row 0 
-fig.add_annotation(x=0.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
-fig.add_annotation(x=1.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
-fig.add_annotation(x=2.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
-# row 1
-fig.add_annotation(x=0.48, y=1.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
-fig.add_annotation(x=2.48, y=1.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+display_Flash_Policy(0,policy_pi)
+display_Flash_Policy(1,policy_pi)
+display_Flash_Policy(2,policy_pi)
+# row 1 
+display_Flash_Policy(4,policy_pi)
+display_Flash_Policy(6,policy_pi)
 # row 2
-fig.add_annotation(x=0.48, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
-fig.add_annotation(x=1.48, y=0.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
-fig.add_annotation(x=2.49, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
-fig.add_annotation(x=3.49, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+display_Flash_Policy(8,policy_pi)
+display_Flash_Policy(9,policy_pi)
+display_Flash_Policy(10,policy_pi)
+display_Flash_Policy(11,policy_pi)
+
+# # row 0 
+# fig.add_annotation(x=0.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+# fig.add_annotation(x=1.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+# fig.add_annotation(x=2.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+# # row 1
+# fig.add_annotation(x=0.48, y=1.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+# fig.add_annotation(x=2.48, y=1.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+# # row 2
+# fig.add_annotation(x=0.48, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+# fig.add_annotation(x=1.48, y=0.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+# fig.add_annotation(x=2.49, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+# fig.add_annotation(x=3.49, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
 
 ### for text value state
 # row 0
