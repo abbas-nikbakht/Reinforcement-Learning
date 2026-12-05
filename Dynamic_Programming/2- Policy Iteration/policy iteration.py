@@ -699,6 +699,9 @@ def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_s
                 if old_action != policy_pi[s]:
                     policy_stable_store = False
 
+                fig.layout.annotations = []
+                display_Flash_Policy(s,policy_pi)
+
             # # show value state
             # fig.update_annotations(selector=dict(name="value_s0"),text=f"v(s0)={v[(0)]:.5f}")
             # fig.update_annotations(selector=dict(name="value_s1"),text=f"v(s1)={v[(1)]:.5f}")
