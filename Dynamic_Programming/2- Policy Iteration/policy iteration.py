@@ -505,11 +505,11 @@ def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_s
         # If the input2_number box does not contain a value
         if input1_number==None:
             disabled=True
-    
+            
         else:
             disabled=False
-
-        return (no_update,disabled,no_update)
+            
+        return (no_update,disabled,no_update,no_update)
 
 
     # when sleep
@@ -518,8 +518,8 @@ def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_s
         delta = delta_store
         
         # policy_stable= policy_stable_store
-
-        if policy_stable_store==True:
+        if policy_stable_store==False:
+            
             # Policy Evaluation
             if delta >  theta:  # k: Gauss-seidel method
                 
