@@ -474,7 +474,6 @@ def function(input2_button_enter,input1_number,input3_sleep,delta_store):
     
     # when button click
     if ctx.triggered_id == "input2_button_enter":
-        
         # If the input2_number box does not contain a value
         if input1_number==None:
             disabled=True
