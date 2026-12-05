@@ -1,12 +1,17 @@
+from dash import Dash, dcc, html, Input, Output, State, callback
+import plotly.graph_objects as go
+from dash import ctx,no_update
+import gymnasium as gym
+import numpy as np
+import random as random
+
+
 ######################  Description #######################
 
 #        Grilled Word 3x4 Dynamic Programing example
 
 ############################################################
 
-import gymnasium as gym
-import random as random
-import numpy as np
 
 # Environment creation.
 class GridWorld3x4():
@@ -250,7 +255,7 @@ class GridWorld3x4():
         
 
 
-# policy(state,action)
+# policy(state)
 policy_pi = {
     (0): 2,
     (1): 2,
@@ -262,6 +267,12 @@ policy_pi = {
     (10): 3,
     (11): 3, 
 } 
+
+
+
+
+
+
 
 v = {
     (0): 0,
@@ -281,12 +292,12 @@ v = {
 ########################## Parameters #####################
 theta=0.0001
 delta = float("inf")
-
 # enviroment
 EnviGridWorld3x4 = GridWorld3x4()
 
 P=EnviGridWorld3x4.env.unwrapped.P    
 
+##########################################################
 ##########################################################
 
 def argmax(q,s):
@@ -306,75 +317,284 @@ def argmax(q,s):
     return best_action
 
 
-#################### Policy Iteration ####################
+###### Plot grild world 3*4 #####
+fig = go.Figure()
 
-policy_stable=False
-while policy_stable== False:
+fig.add_shape(type="rect",x0=0,y0=0,x1=1,y1=1,line=dict(color="black", width=3))
+fig.add_shape(type="rect",x0=0,y0=1,x1=1,y1=2,line=dict(color="black", width=3))
+fig.add_shape(type="rect",x0=0,y0=2,x1=1,y1=3,line=dict(color="black", width=3))
+#
+fig.add_shape(type="rect",x0=1,y0=0,x1=2,y1=1,line=dict(color="black", width=3))
+fig.add_shape(type="rect",x0=1,y0=1,x1=2,y1=2,line=dict(color="black", width=3)
+              ,fillcolor="black",)
+fig.add_shape(type="rect",x0=1,y0=2,x1=2,y1=3,line=dict(color="black", width=3),)
+#
+fig.add_shape(type="rect",x0=2,y0=0,x1=3,y1=1,line=dict(color="black", width=3))
+fig.add_shape(type="rect",x0=2,y0=1,x1=3,y1=2,line=dict(color="black", width=3))
+fig.add_shape(type="rect",x0=2,y0=2,x1=3,y1=3,line=dict(color="black", width=3))
+#
+fig.add_shape(type="rect",x0=3,y0=0,x1=4,y1=1,line=dict(color="black", width=3))
+fig.add_shape(type="rect",x0=3,y0=1,x1=4,y1=2,line=dict(color="black", width=3),
+              fillcolor="red")
+fig.add_shape(type="rect",x0=3,y0=2,x1=4,y1=3,line=dict(color="black", width=3),
+              fillcolor="green")
+
+# for text states
+k=0
+for i in [3,2,1]:
+    for ii in [0,1,2,3]:
+        fig.add_annotation(x=ii+ 0.15,y=i- 0.1,text=f"s{k}",showarrow=False,font=dict(size=14))
+        k=k+1
     
-    # Policy Evaluation
-    while delta >  theta:  # k: Gauss-seidel method
+##
+fig.update_xaxes(range=[0, 4],showticklabels=False,showgrid=False,
+                 zeroline=False,scaleanchor="y",scaleratio=1)
+fig.update_yaxes(range=[0, 3],showticklabels=False,showgrid=False,
+                 zeroline=False)
+fig.update_layout(plot_bgcolor="white",paper_bgcolor="white")
+
+
+### To display the Flash Policy in the game
+# row 0 
+fig.add_annotation(x=0.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+fig.add_annotation(x=1.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+fig.add_annotation(x=2.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+# row 1
+fig.add_annotation(x=0.48, y=1.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+fig.add_annotation(x=2.48, y=1.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+# row 2
+fig.add_annotation(x=0.48, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+fig.add_annotation(x=1.48, y=0.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+fig.add_annotation(x=2.49, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+fig.add_annotation(x=3.49, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+### for text value state
+# row 0
+fig.add_annotation(x=0.48, y=2.2,text=f"v(s0)={v[(0)]:.5f}",showarrow=False,font=dict(size=14),
+                   name="value_s0")
+fig.add_annotation(x=1.48, y=2.2,text=f"v(s1)={v[(1)]:.5f}",showarrow=False,font=dict(size=14),
+                   name="value_s1")
+fig.add_annotation(x=2.48, y=2.2,text=f"v(s2)={v[(2)]:.5f}",showarrow=False,font=dict(size=14),
+                   name="value_s2")
+fig.add_annotation(x=3.48, y=2.2,text=f"v(s3)={v[(3)]:.5f}",showarrow=False,font=dict(size=14),
+                   name="value_s3")
+# row 1
+fig.add_annotation(x=0.48, y=1.2,text=f"v(s4)={v[(4)]:.5f}",showarrow=False,font=dict(size=14),
+                   name="value_s4")
+fig.add_annotation(x=1.48, y=1.2,text=f"v(s5)={v[(5)]:.5f}",showarrow=False,font=dict(size=14),
+                   name="value_s5")
+fig.add_annotation(x=2.48, y=1.2,text=f"v(s6)={v[(6)]:.5f}",showarrow=False,font=dict(size=14),
+                   name="value_s6")
+fig.add_annotation(x=3.48, y=1.2,text=f"v(s7)={v[(7)]:.5f}",showarrow=False,font=dict(size=14),
+                   name="value_s7")
+# row 2
+fig.add_annotation(x=0.48, y=0.2,text=f"v(s8)={v[(8)]:.5f}",showarrow=False,font=dict(size=14),
+                   name="value_s8")
+fig.add_annotation(x=1.48, y=0.2,text=f"v(s9)={v[(9)]:.5f}",showarrow=False,font=dict(size=14),
+                   name="value_s9")
+fig.add_annotation(x=2.49, y=0.2,text=f"v(s10)={v[(10)]:.5f}",showarrow=False,font=dict(size=14),
+                   name="value_s10")
+fig.add_annotation(x=3.49, y=0.2,text=f"v(s11)={v[(11)]:.5f}",showarrow=False,font=dict(size=14),
+                   name="value_s11")
+
+
+#####################
+app = Dash()
+
+app.layout = html.Div([
+    
+
+
+
+    
+    dcc.Graph(
+        id='output1_graph',
+        figure=fig,  
+    style={
+        'width': '99vw',
+        'height': '94vh',
+        'margin': 'auto'
+    }
+    ),
+    
+    html.Div(
+        dcc.Input(
+            id='input1_number',
+            type='number',
+            placeholder='Enter a number',
+            value=0.01
+
+        ),
+        style={
+            "display": "flex",
+            "justifyContent": "center",
+            "position": "fixed",
+            "bottom": "55px",
+            "width": "100%"
+        }
+    ),
+    
+    html.Div(
+        html.Button("Enter", n_clicks=0, id="input2_button_enter", style={
+                "fontSize": "20px",
+                "padding": "10px 25px"}),
+        style={
+            "display": "flex",
+            "justifyContent": "center",
+            "position": "fixed",
+            "bottom": "3px",
+            "width": "100%"
+        }
+        ),
+    
+    
+    # sleep
+    dcc.Interval(
+    id="input3_sleep",
+    interval=1000,      # 1000 ms = 1 second
+    n_intervals=0,
+    disabled=True
+                ),
+    
+    dcc.Store(
+            id="delta_store",
+            data=1e10
+        ),
+    
+    dcc.Store(
+            id="policy_stable_store",
+            data=False
+        ),
+    
+    html.Div(
+        "The threshold at which the algorithm stops: θ = ",
+            style={
+        "position": "fixed",
+        "left": "295px",
+        "top": "532px"
+    }
+
+    ),
+            
+
+])
+
+@callback(
+    
+    Output('output1_graph', 'figure'),
+    Output('input3_sleep', 'disabled'),
+    Output("delta_store", "data"),
+    Output("policy_stable_store", "data"),
+
+    Input('input2_button_enter', 'n_clicks'),
+    State("input1_number", "value"),
+    Input("input3_sleep", "n_intervals"), # input3
+    State("delta_store", "data"), # input4
+    State("policy_stable_store", "data"), # input5
+
+
+)
+
+
+def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_stable_store):
+
+    
+    # when button click
+    if ctx.triggered_id == "input2_button_enter":
         
-        delta=0
-        for s in [0,1,2,4,6,8,9,10,11]:
-            
-            v_old= v[s]
+        # If the input2_number box does not contain a value
+        if input1_number==None:
+            disabled=True
     
-            v_new=0
-            a = policy_pi[s]
-            
-            for prob, s_prime, reward, done in P[s][a]:
-                v_new= v_new+ prob*(reward+v[(s_prime)])
+        else:
+            disabled=False
+
+        return (no_update,disabled,no_update)
+
+
+    # when sleep
+    if ctx.triggered_id == "input3_sleep":
+        theta=input1_number
+        delta = delta_store
+        
+        # policy_stable= policy_stable_store
+
+        if policy_stable_store==True:
+            # Policy Evaluation
+            if delta >  theta:  # k: Gauss-seidel method
                 
-            v[(s)]=v_new
+                delta=0
+                for s in [0,1,2,4,6,8,9,10,11]:
+                    
+                    v_old= v[s]
             
-            # Maximum change in V(s) across all states
-            delta = max(delta, abs(v_old - v_new))
-       
+                    v_new=0
+                    a = policy_pi[s]
+                    
+                    for prob, s_prime, reward, done in P[s][a]:
+                        v_new= v_new+ prob*(reward+v[(s_prime)])
+                        
+                    v[(s)]=v_new
+                    
+                    # Maximum change in V(s) across all states
+                    delta = max(delta, abs(v_old - v_new))
+               
+                
+            # Policy Improvement
+            policy_stable_store = True
+            for s in [0,1,2,4,6,8,9,10,11]:
             
-    # Policy Improvement
-    policy_stable = True
-    for s in [0,1,2,4,6,8,9,10,11]:
-    
-        
-        old_action = policy_pi[s]
-        
-        q=[]
-        for a in [0,1,2,3]:
+                
+                old_action = policy_pi[s]
+                
+                q=[]
+                for a in [0,1,2,3]:
+                    
+                    q_s_a=0   
+                    for prob, s_prime, reward, done in P[s][a]:
+                        q_s_a= q_s_a+ prob*(reward+v[s_prime])
+                           
+                    q.append(q_s_a)
+                
+                policy_pi[s]= argmax(q,s)
+                print(policy_pi)
             
-            q_s_a=0   
-            for prob, s_prime, reward, done in P[s][a]:
-                q_s_a= q_s_a+ prob*(reward+v[s_prime])
-                   
-            q.append(q_s_a)
-        
-        policy_pi[s]= argmax(q,s)
-    
-    
-        if old_action != policy_pi[s]:
-            policy_stable = False
+                if old_action != policy_pi[s]:
+                    policy_stable_store = False
+
+            # # show value state
+            # fig.update_annotations(selector=dict(name="value_s0"),text=f"v(s0)={v[(0)]:.5f}")
+            # fig.update_annotations(selector=dict(name="value_s1"),text=f"v(s1)={v[(1)]:.5f}")
+            # fig.update_annotations(selector=dict(name="value_s2"),text=f"v(s2)={v[(2)]:.5f}")
+            # fig.update_annotations(selector=dict(name="value_s3"),text=f"v(s3)={v[(3)]:.5f}")
+
+            # fig.update_annotations(selector=dict(name="value_s4"),text=f"v(s4)={v[(4)]:.5f}")
+            # fig.update_annotations(selector=dict(name="value_s5"),text=f"v(s5)={v[(5)]:.5f}")
+            # fig.update_annotations(selector=dict(name="value_s6"),text=f"v(s6)={v[(6)]:.5f}")
+            # fig.update_annotations(selector=dict(name="value_s7"),text=f"v(s7)={v[(7)]:.5f}")
+
+            # fig.update_annotations(selector=dict(name="value_s8"),text=f"v(s8)={v[(8)]:.5f}")
+            # fig.update_annotations(selector=dict(name="value_s9"),text=f"v(s9)={v[(9)]:.5f}")
+            # fig.update_annotations(selector=dict(name="value_s10"),text=f"v(s10)={v[(10)]:.5f}")
+            # fig.update_annotations(selector=dict(name="value_s11"),text=f"v(s11)={v[(11)]:.5f}")
 
 
-            
-#### Display the Final Policy
-for s in [0,1,2,4,6,8,9,10,11]:
-    
-    if policy_pi[s]==0:
-        policy_pi[s]="←"
+            disabled=False
 
-    if policy_pi[s]==1:
-        policy_pi[s]="↓"
+        else:
+            disabled=True
+      
+                
+        output1_graph=fig        
 
-    if policy_pi[s]==2:
-        policy_pi[s]="→"
-
-    if policy_pi[s]==3:
-        policy_pi[s]="↑"
-
-print("policy_pi=",policy_pi)
-
-
+        return (output1_graph,disabled,delta,policy_stable_store)
 
 
 
+    return no_update,no_update,no_update,no_update
 
-        
+if __name__ == '__main__':
+    app.run(
+        debug=False,
+        port=8051
+    )
