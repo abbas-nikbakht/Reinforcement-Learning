@@ -348,7 +348,14 @@ fig.update_yaxes(range=[0, 3],showticklabels=False,showgrid=False,
                  zeroline=False)
 fig.update_layout(plot_bgcolor="white",paper_bgcolor="white")
 
+### for text +1 and -1 Reward
+
+fig.add_annotation(x=3.48,y=2.5,text="+1",showarrow=False,font=dict(size=30,color="white"),name="value_s3")
+
+fig.add_annotation(x=3.48,y=1.5,text="-1",showarrow=False,font=dict(size=30,color="white"),name="value_s3")
+
 base_annotations = list(fig.layout.annotations)
+
 
 ### To display the Flash Policy in the game
 def display_Flash_Policy(state,policy_pi):
@@ -491,47 +498,6 @@ display_Flash_Policy(9,policy_pi)
 display_Flash_Policy(10,policy_pi)
 display_Flash_Policy(11,policy_pi)
 
-# # row 0 
-# fig.add_annotation(x=0.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
-# fig.add_annotation(x=1.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
-# fig.add_annotation(x=2.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
-# # row 1
-# fig.add_annotation(x=0.48, y=1.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
-# fig.add_annotation(x=2.48, y=1.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
-# # row 2
-# fig.add_annotation(x=0.48, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
-# fig.add_annotation(x=1.48, y=0.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
-# fig.add_annotation(x=2.49, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
-# fig.add_annotation(x=3.49, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
-
-### for text value state
-# row 0
-# fig.add_annotation(x=0.48, y=2.2,text=f"v(s0)={v[(0)]:.5f}",showarrow=False,font=dict(size=14),
-#                    name="value_s0")
-# fig.add_annotation(x=1.48, y=2.2,text=f"v(s1)={v[(1)]:.5f}",showarrow=False,font=dict(size=14),
-#                    name="value_s1")
-# fig.add_annotation(x=2.48, y=2.2,text=f"v(s2)={v[(2)]:.5f}",showarrow=False,font=dict(size=14),
-#                    name="value_s2")
-# fig.add_annotation(x=3.48, y=2.2,text=f"v(s3)={v[(3)]:.5f}",showarrow=False,font=dict(size=14),
-#                    name="value_s3")
-# # row 1
-# fig.add_annotation(x=0.48, y=1.2,text=f"v(s4)={v[(4)]:.5f}",showarrow=False,font=dict(size=14),
-#                    name="value_s4")
-# fig.add_annotation(x=1.48, y=1.2,text=f"v(s5)={v[(5)]:.5f}",showarrow=False,font=dict(size=14),
-#                    name="value_s5")
-# fig.add_annotation(x=2.48, y=1.2,text=f"v(s6)={v[(6)]:.5f}",showarrow=False,font=dict(size=14),
-#                    name="value_s6")
-# fig.add_annotation(x=3.48, y=1.2,text=f"v(s7)={v[(7)]:.5f}",showarrow=False,font=dict(size=14),
-#                    name="value_s7")
-# # row 2
-# fig.add_annotation(x=0.48, y=0.2,text=f"v(s8)={v[(8)]:.5f}",showarrow=False,font=dict(size=14),
-#                    name="value_s8")
-# fig.add_annotation(x=1.48, y=0.2,text=f"v(s9)={v[(9)]:.5f}",showarrow=False,font=dict(size=14),
-#                    name="value_s9")
-# fig.add_annotation(x=2.49, y=0.2,text=f"v(s10)={v[(10)]:.5f}",showarrow=False,font=dict(size=14),
-#                    name="value_s10")
-# fig.add_annotation(x=3.49, y=0.2,text=f"v(s11)={v[(11)]:.5f}",showarrow=False,font=dict(size=14),
-#                    name="value_s11")
 
 
 #####################
@@ -769,21 +735,6 @@ def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_s
             for state in [0,1,2,4,6,8,9,10,11]:
                 display_Flash_Policy(state, policy_pi)
 
-            # # show value state
-            # fig.update_annotations(selector=dict(name="value_s0"),text=f"v(s0)={v[(0)]:.5f}")
-            # fig.update_annotations(selector=dict(name="value_s1"),text=f"v(s1)={v[(1)]:.5f}")
-            # fig.update_annotations(selector=dict(name="value_s2"),text=f"v(s2)={v[(2)]:.5f}")
-            # fig.update_annotations(selector=dict(name="value_s3"),text=f"v(s3)={v[(3)]:.5f}")
-
-            # fig.update_annotations(selector=dict(name="value_s4"),text=f"v(s4)={v[(4)]:.5f}")
-            # fig.update_annotations(selector=dict(name="value_s5"),text=f"v(s5)={v[(5)]:.5f}")
-            # fig.update_annotations(selector=dict(name="value_s6"),text=f"v(s6)={v[(6)]:.5f}")
-            # fig.update_annotations(selector=dict(name="value_s7"),text=f"v(s7)={v[(7)]:.5f}")
-
-            # fig.update_annotations(selector=dict(name="value_s8"),text=f"v(s8)={v[(8)]:.5f}")
-            # fig.update_annotations(selector=dict(name="value_s9"),text=f"v(s9)={v[(9)]:.5f}")
-            # fig.update_annotations(selector=dict(name="value_s10"),text=f"v(s10)={v[(10)]:.5f}")
-            # fig.update_annotations(selector=dict(name="value_s11"),text=f"v(s11)={v[(11)]:.5f}")
 
 
             disabled=False
