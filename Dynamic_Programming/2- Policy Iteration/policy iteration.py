@@ -258,20 +258,15 @@ class GridWorld3x4():
 # policy(state)
 policy_pi = {
     (0): 2,
-    (1): 2,
-    (2): 2,
+    (1): 0,
+    (2): 0,
     (4): 3,
     (6): 2,
     (8): 3,
-    (9): 2,
+    (9): 1,
     (10): 3,
     (11): 3, 
 } 
-
-
-
-
-
 
 
 v = {
@@ -353,9 +348,13 @@ fig.update_yaxes(range=[0, 3],showticklabels=False,showgrid=False,
                  zeroline=False)
 fig.update_layout(plot_bgcolor="white",paper_bgcolor="white")
 
+base_annotations = list(fig.layout.annotations)
 
 ### To display the Flash Policy in the game
 def display_Flash_Policy(state,policy_pi):
+    
+    
+    
     # row 0 
 
     if state==0:
@@ -507,32 +506,32 @@ display_Flash_Policy(11,policy_pi)
 
 ### for text value state
 # row 0
-fig.add_annotation(x=0.48, y=2.2,text=f"v(s0)={v[(0)]:.5f}",showarrow=False,font=dict(size=14),
-                   name="value_s0")
-fig.add_annotation(x=1.48, y=2.2,text=f"v(s1)={v[(1)]:.5f}",showarrow=False,font=dict(size=14),
-                   name="value_s1")
-fig.add_annotation(x=2.48, y=2.2,text=f"v(s2)={v[(2)]:.5f}",showarrow=False,font=dict(size=14),
-                   name="value_s2")
-fig.add_annotation(x=3.48, y=2.2,text=f"v(s3)={v[(3)]:.5f}",showarrow=False,font=dict(size=14),
-                   name="value_s3")
-# row 1
-fig.add_annotation(x=0.48, y=1.2,text=f"v(s4)={v[(4)]:.5f}",showarrow=False,font=dict(size=14),
-                   name="value_s4")
-fig.add_annotation(x=1.48, y=1.2,text=f"v(s5)={v[(5)]:.5f}",showarrow=False,font=dict(size=14),
-                   name="value_s5")
-fig.add_annotation(x=2.48, y=1.2,text=f"v(s6)={v[(6)]:.5f}",showarrow=False,font=dict(size=14),
-                   name="value_s6")
-fig.add_annotation(x=3.48, y=1.2,text=f"v(s7)={v[(7)]:.5f}",showarrow=False,font=dict(size=14),
-                   name="value_s7")
-# row 2
-fig.add_annotation(x=0.48, y=0.2,text=f"v(s8)={v[(8)]:.5f}",showarrow=False,font=dict(size=14),
-                   name="value_s8")
-fig.add_annotation(x=1.48, y=0.2,text=f"v(s9)={v[(9)]:.5f}",showarrow=False,font=dict(size=14),
-                   name="value_s9")
-fig.add_annotation(x=2.49, y=0.2,text=f"v(s10)={v[(10)]:.5f}",showarrow=False,font=dict(size=14),
-                   name="value_s10")
-fig.add_annotation(x=3.49, y=0.2,text=f"v(s11)={v[(11)]:.5f}",showarrow=False,font=dict(size=14),
-                   name="value_s11")
+# fig.add_annotation(x=0.48, y=2.2,text=f"v(s0)={v[(0)]:.5f}",showarrow=False,font=dict(size=14),
+#                    name="value_s0")
+# fig.add_annotation(x=1.48, y=2.2,text=f"v(s1)={v[(1)]:.5f}",showarrow=False,font=dict(size=14),
+#                    name="value_s1")
+# fig.add_annotation(x=2.48, y=2.2,text=f"v(s2)={v[(2)]:.5f}",showarrow=False,font=dict(size=14),
+#                    name="value_s2")
+# fig.add_annotation(x=3.48, y=2.2,text=f"v(s3)={v[(3)]:.5f}",showarrow=False,font=dict(size=14),
+#                    name="value_s3")
+# # row 1
+# fig.add_annotation(x=0.48, y=1.2,text=f"v(s4)={v[(4)]:.5f}",showarrow=False,font=dict(size=14),
+#                    name="value_s4")
+# fig.add_annotation(x=1.48, y=1.2,text=f"v(s5)={v[(5)]:.5f}",showarrow=False,font=dict(size=14),
+#                    name="value_s5")
+# fig.add_annotation(x=2.48, y=1.2,text=f"v(s6)={v[(6)]:.5f}",showarrow=False,font=dict(size=14),
+#                    name="value_s6")
+# fig.add_annotation(x=3.48, y=1.2,text=f"v(s7)={v[(7)]:.5f}",showarrow=False,font=dict(size=14),
+#                    name="value_s7")
+# # row 2
+# fig.add_annotation(x=0.48, y=0.2,text=f"v(s8)={v[(8)]:.5f}",showarrow=False,font=dict(size=14),
+#                    name="value_s8")
+# fig.add_annotation(x=1.48, y=0.2,text=f"v(s9)={v[(9)]:.5f}",showarrow=False,font=dict(size=14),
+#                    name="value_s9")
+# fig.add_annotation(x=2.49, y=0.2,text=f"v(s10)={v[(10)]:.5f}",showarrow=False,font=dict(size=14),
+#                    name="value_s10")
+# fig.add_annotation(x=3.49, y=0.2,text=f"v(s11)={v[(11)]:.5f}",showarrow=False,font=dict(size=14),
+#                    name="value_s11")
 
 
 #####################
@@ -563,34 +562,50 @@ app.layout = html.Div([
 
         ),
         style={
-            "display": "flex",
-            "justifyContent": "center",
+            # "display": "flex",
+            # "justifyContent": "center",
             "position": "fixed",
-            "bottom": "55px",
-            "width": "100%"
+            # "bottom": "55px",
+            # "width": "100%"
+            
+            "left": "750px",
+            "top": "520px"
         }
     ),
     
     html.Div(
-        html.Button("Enter", n_clicks=0, id="input2_button_enter", style={
+        html.Button("Run Policy Iteration", n_clicks=0, id="input2_button_enter", style={
                 "fontSize": "20px",
                 "padding": "10px 25px"}),
         style={
-            "display": "flex",
-            "justifyContent": "center",
+            # "display": "flex",
+            # "justifyContent": "center",
             "position": "fixed",
-            "bottom": "3px",
-            "width": "100%"
+            "bottom": "8px",
+            "right": "400px",
+
+            # "width": "100%"
         }
         ),
     
+    html.Div(
+        html.Button("Reset Policy", n_clicks=0, id="Button_Reset_Policy", style={
+            "fontSize": "20px",
+            "padding": "10px 25px"
+        }),
+        style={
+            "position": "fixed",
+            "bottom": "8px",
+            "right": "800px",
+        }
+    ),
     
     # sleep
     dcc.Interval(
-    id="input3_sleep",
-    interval=1000,      # 1000 ms = 1 second
-    n_intervals=0,
-    disabled=True
+        id="input3_sleep",
+        interval=1000,      # 1000 ms = 1 second
+        n_intervals=0,
+        disabled=True
                 ),
     
     dcc.Store(
@@ -607,8 +622,8 @@ app.layout = html.Div([
         "The threshold at which the algorithm stops: θ = ",
             style={
         "position": "fixed",
-        "left": "295px",
-        "top": "532px"
+        "left": "435px",
+        "top": "520px"
     }
 
     ),
@@ -628,15 +643,15 @@ app.layout = html.Div([
     Input("input3_sleep", "n_intervals"), # input3
     State("delta_store", "data"), # input4
     State("policy_stable_store", "data"), # input5
-
+    Input('Button_Reset_Policy', 'n_clicks'), # input6 buttun Reset
 
 )
 
 
-def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_stable_store):
+def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_stable_store,Button_Reset_Policy):
 
     
-    # when button click
+    # when button "Run Policy Iteration"  click
     if ctx.triggered_id == "input2_button_enter":
         
         # If the input2_number box does not contain a value
@@ -647,7 +662,59 @@ def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_s
             disabled=False
             
         return (no_update,disabled,no_update,no_update)
+    
+    # when button "Reset Policy"  click
+    if ctx.triggered_id== "Button_Reset_Policy":
+        
+        # Reset Policy
+        policy_pi.clear()
+        policy_pi.update( {
+            (0): 2,
+            (1): 0,
+            (2): 0,
+            (4): 3,
+            (6): 2,
+            (8): 3,
+            (9): 1,
+            (10): 3,
+            (11): 3, 
+        } )
+        
+        # Reset State Values
+        v.clear()
 
+        v.update({
+            (0): 0,
+            (1): 0,
+            (2): 0,
+            (3): 0,
+            (4): 0,
+            (5): 0,
+            (6): 0,
+            (7): 0,
+            (8): 0,
+            (9): 0,
+            (10): 0,
+            (11): 0, 
+        })
+        
+        # Reset Delta
+        delta = 1e10  
+        
+        # Reset Policy Stability
+        policy_stable_store = False
+    
+        # Clear previous arrows
+        fig.layout.annotations = list(base_annotations)
+    
+        # Display initial policy
+        for state in [0, 1, 2, 4, 6, 8, 9, 10, 11]:
+            display_Flash_Policy(state, policy_pi)
+    
+        # Stop interval until Run is clicked again
+        disabled = True
+    
+        return (fig,disabled,delta,policy_stable_store)
 
     # when sleep
     if ctx.triggered_id == "input3_sleep":
@@ -694,13 +761,13 @@ def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_s
                     q.append(q_s_a)
                 
                 policy_pi[s]= argmax(q,s)
-                print(policy_pi)
             
                 if old_action != policy_pi[s]:
                     policy_stable_store = False
 
-                fig.layout.annotations = []
-                display_Flash_Policy(s,policy_pi)
+            fig.layout.annotations = list(base_annotations)
+            for state in [0,1,2,4,6,8,9,10,11]:
+                display_Flash_Policy(state, policy_pi)
 
             # # show value state
             # fig.update_annotations(selector=dict(name="value_s0"),text=f"v(s0)={v[(0)]:.5f}")
