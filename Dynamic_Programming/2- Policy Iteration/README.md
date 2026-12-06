@@ -131,17 +131,13 @@ Possible extensions of this project include:
 - ✅ Implement policy improvement using the state-value function.
   
 - ✅ Repeat evaluation and improvement until the policy becomes stable.
-  
-- Display state-value estimates directly inside the GridWorld.
-  
+    
 - Add an option to modify the initial policy.
   
 - Allow users to adjust the discount factor γ.
   
-- Add a reset button to restart the algorithm.
-  
-- Improve the visualization and user interface.
-  
+- ✅ Add a reset button to restart the algorithm.
+    
 
 * * *
 
