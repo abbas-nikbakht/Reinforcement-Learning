@@ -20,19 +20,19 @@ Policy Iteration consists of two main steps:
 
 In this step, the state-value function is estimated for the current policy using the Bellman Expectation Equation:
 
-```
+```math
 V^\pi(s)=\sum_a \pi(a|s)\sum_{s',r}p(s',r|s,a)[r+\gamma V^\pi(s')]
 ```
 
 The state values are repeatedly updated until the maximum change between successive estimates becomes smaller than a predefined threshold.
 
-```
+```math
 \Delta=\max_s|V_{\text{new}}(s)-V_{\text{old}}(s)|
 ```
 
 The stopping condition is:
 
-```
+```math
 \Delta < \theta
 ```
 
@@ -42,7 +42,7 @@ After evaluating the current policy, the policy is improved by selecting the act
 
 The policy improvement step is based on the Bellman Optimality Equation:
 
-```
+```math
 \pi_{\text{new}}(s)=\arg\max_a\sum_{s',r}p(s',r|s,a)[r+\gamma V^\pi(s')]
 ```
 
