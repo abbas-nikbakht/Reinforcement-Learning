@@ -279,7 +279,7 @@ v = {
 } 
 
 ########################## Parameters #####################
-theta=0.0001
+theta=0.00001
 delta = float("inf")
 
 # enviroment
@@ -304,4 +304,55 @@ def argmax(q,s):
     best_action = random.choice(best_actions)
     
     return best_action
+
+#################### Value Iteration ####################
+
+while delta >  theta:  # k: Gauss-seidel method
+    
+    delta=0
+    for s in [0,1,2,4,6,8,9,10,11]:
+        
+        v_old= v[s]
+
+        v_all_action = {
+            (0): 0,
+            (1): 0,
+            (2): 0,
+            (3): 0, 
+        } 
+        
+        for a in [0,1,2,3]:
+            
+            v_new=0
+
+            for prob, s_prime, reward, done in P[s][a]:
+                v_new= v_new+ prob*(reward+v[(s_prime)])
+                
+            v_all_action[a]=v_new
+            
+        max_v= max(v_all_action.values())
+        v[(s)]=max_v
+        
+        # Maximum change in V(s) across all states
+        delta = max(delta, abs(v_old - max_v))
+   
+    
+q=[]
+for a in [0,1,2,3]:
+    
+    q_s_a=0   
+    for prob, s_prime, reward, done in P[s][a]:
+        q_s_a= q_s_a+ prob*(reward+v[s_prime])
+           
+    q.append(q_s_a)
+
+policy_pi[s]= argmax(q,s)
+
+
+
+
+
+
+
+
 
