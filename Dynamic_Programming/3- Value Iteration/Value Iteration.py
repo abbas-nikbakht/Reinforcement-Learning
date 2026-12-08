@@ -249,20 +249,6 @@ class GridWorld3x4():
         self.env.reset(seed=seed)
         
 
-
-# policy(state,action)
-policy_pi = {
-    (0): 2,
-    (1): 2,
-    (2): 2,
-    (4): 3,
-    (6): 2,
-    (8): 3,
-    (9): 2,
-    (10): 3,
-    (11): 3, 
-} 
-
 v = {
     (0): 0,
     (1): 0,
@@ -280,7 +266,7 @@ v = {
 
 ########################## Parameters #####################
 theta=0.00001
-delta = float("inf")
+
 
 # enviroment
 EnviGridWorld3x4 = GridWorld3x4()
@@ -306,7 +292,7 @@ def argmax(q,s):
     return best_action
 
 #################### Value Iteration ####################
-
+delta = float("inf")
 while delta >  theta:  # k: Gauss-seidel method
     
     delta=0
@@ -335,22 +321,55 @@ while delta >  theta:  # k: Gauss-seidel method
         
         # Maximum change in V(s) across all states
         delta = max(delta, abs(v_old - max_v))
-   
+
+
+
+
+
+############ Optimal Policy     
+policy_pi = {
+    (0): [],
+    (1): [],
+    (2): [],
+    (4): [],
+    (6): [],
+    (8): [],
+    (9): [],
+    (10): [],
+    (11): [], 
+} 
+
+for s in [0,1,2,4,6,8,9,10,11]:
+
     
-q=[]
-for a in [0,1,2,3]:
+    q=[]
+    for a in [0,1,2,3]:
+        
+        q_s_a=0   
+        for prob, s_prime, reward, done in P[s][a]:
+            q_s_a= q_s_a+ prob*(reward+v[s_prime])
+               
+        q.append(q_s_a)
     
-    q_s_a=0   
-    for prob, s_prime, reward, done in P[s][a]:
-        q_s_a= q_s_a+ prob*(reward+v[s_prime])
-           
-    q.append(q_s_a)
-
-policy_pi[s]= argmax(q,s)
+    policy_pi[s]= argmax(q,s)
 
 
+#### Display the Final Policy
+for s in [0,1,2,4,6,8,9,10,11]:
+    
+    if policy_pi[s]==0:
+        policy_pi[s]="←"
 
+    if policy_pi[s]==1:
+        policy_pi[s]="↓"
 
+    if policy_pi[s]==2:
+        policy_pi[s]="→"
+
+    if policy_pi[s]==3:
+        policy_pi[s]="↑"
+
+print("policy_pi=",policy_pi)
 
 
 
