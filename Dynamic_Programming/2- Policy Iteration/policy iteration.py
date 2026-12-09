@@ -572,10 +572,7 @@ app.layout = html.Div([
         disabled=True
                 ),
     
-    dcc.Store(
-            id="delta_store",
-            data=None
-        ),
+
     
     dcc.Store(
             id="policy_stable_store",
@@ -599,20 +596,18 @@ app.layout = html.Div([
     
     Output('output1_graph', 'figure'),
     Output('input3_sleep', 'disabled'),
-    Output("delta_store", "data"),
     Output("policy_stable_store", "data"),
 
     Input('input2_button_enter', 'n_clicks'),
     State("input1_number", "value"),
     Input("input3_sleep", "n_intervals"), # input3
-    State("delta_store", "data"), # input4
     State("policy_stable_store", "data"), # input5
     Input('Button_Reset_Policy', 'n_clicks'), # input6 buttun Reset
 
 )
 
 
-def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_stable_store,Button_Reset_Policy):
+def function(input2_button_enter,input1_number,input3_sleep,policy_stable_store,Button_Reset_Policy):
 
     
     # when button "Run Policy Iteration"  click
@@ -625,7 +620,7 @@ def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_s
         else:
             disabled=False
             
-        return (no_update,disabled,no_update,no_update)
+        return (no_update,disabled,no_update)
     
     # when button "Reset Policy"  click
     if ctx.triggered_id== "Button_Reset_Policy":
@@ -678,7 +673,7 @@ def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_s
         # Stop interval until Run is clicked again
         disabled = True
     
-        return (fig,disabled,delta,policy_stable_store)
+        return (fig,disabled,policy_stable_store)
 
     # when sleep
     if ctx.triggered_id == "input3_sleep":
@@ -747,11 +742,11 @@ def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_s
       
         output1_graph=fig        
 
-        return (output1_graph,disabled,delta,policy_stable_store)
+        return (output1_graph,disabled,policy_stable_store)
 
 
 
-    return no_update,no_update,no_update,no_update
+    return no_update,no_update,no_update
 
 if __name__ == '__main__':
     app.run(
