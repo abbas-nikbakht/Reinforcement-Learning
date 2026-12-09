@@ -632,9 +632,9 @@ def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_s
         
         # Reset Policy
         policy_pi.clear()
-        policy_pi.update( {
+        policy_pi.update({
             (0): 2,
-            (1): 2,
+            (1): 3,
             (2): 2,
             (4): 3,
             (6): 2,
@@ -642,7 +642,7 @@ def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_s
             (9): 2,
             (10): 3,
             (11): 3, 
-        } )
+        }  )
         
         # Reset State Values
         v.clear()
