@@ -258,12 +258,12 @@ class GridWorld3x4():
 # policy(state)
 policy_pi = {
     (0): 2,
-    (1): 0,
-    (2): 0,
+    (1): 3,
+    (2): 2,
     (4): 3,
     (6): 2,
     (8): 3,
-    (9): 1,
+    (9): 2,
     (10): 3,
     (11): 3, 
 } 
@@ -285,8 +285,6 @@ v = {
 } 
 
 ########################## Parameters #####################
-theta=0.0001
-delta = float("inf")
 # enviroment
 EnviGridWorld3x4 = GridWorld3x4()
 
@@ -576,7 +574,7 @@ app.layout = html.Div([
     
     dcc.Store(
             id="delta_store",
-            data=1e10
+            data=None
         ),
     
     dcc.Store(
@@ -636,12 +634,12 @@ def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_s
         policy_pi.clear()
         policy_pi.update( {
             (0): 2,
-            (1): 0,
-            (2): 0,
+            (1): 2,
+            (2): 2,
             (4): 3,
             (6): 2,
             (8): 3,
-            (9): 1,
+            (9): 2,
             (10): 3,
             (11): 3, 
         } )
@@ -665,7 +663,7 @@ def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_s
         })
         
         # Reset Delta
-        delta = 1e10  
+        delta = float("inf")  
         
         # Reset Policy Stability
         policy_stable_store = False
@@ -685,13 +683,13 @@ def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_s
     # when sleep
     if ctx.triggered_id == "input3_sleep":
         theta=input1_number
-        delta = delta_store
         
         # policy_stable= policy_stable_store
         if policy_stable_store==False:
             
             # Policy Evaluation
-            if delta >  theta:  # k: Gauss-seidel method
+            delta = float("inf")
+            while delta >  theta:  # k: Gauss-seidel method
                 
                 delta=0
                 for s in [0,1,2,4,6,8,9,10,11]:
@@ -708,8 +706,9 @@ def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_s
                     
                     # Maximum change in V(s) across all states
                     delta = max(delta, abs(v_old - v_new))
-               
-                
+                    
+
+
             # Policy Improvement
             policy_stable_store = True
             for s in [0,1,2,4,6,8,9,10,11]:
@@ -731,18 +730,21 @@ def function(input2_button_enter,input1_number,input3_sleep,delta_store,policy_s
                 if old_action != policy_pi[s]:
                     policy_stable_store = False
 
-            fig.layout.annotations = list(base_annotations)
-            for state in [0,1,2,4,6,8,9,10,11]:
-                display_Flash_Policy(state, policy_pi)
-
 
 
             disabled=False
+            
+            if policy_stable_store==True:
+                disabled=True
 
-        else:
-            disabled=True
+          
       
-                
+        # for plot fig
+        fig.layout.annotations = list(base_annotations)
+        for state in [0,1,2,4,6,8,9,10,11]:
+            display_Flash_Policy(state, policy_pi)
+
+      
         output1_graph=fig        
 
         return (output1_graph,disabled,delta,policy_stable_store)
