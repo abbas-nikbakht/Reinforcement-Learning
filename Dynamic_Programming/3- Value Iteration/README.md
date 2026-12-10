@@ -31,6 +31,7 @@ Terminal states, such as the goal and the hole, are handled according to the env
 ### 2\. Value Update
 
 At each iteration, the state-value function is updated using the Bellman Optimality Equation:
+
 $$
 V(s) \leftarrow
 \max_a \sum_{s',r} p(s',r \mid s,a)
@@ -55,6 +56,7 @@ $$
 ### 3\. Policy Extraction
 
 After the value function converges, an optimal policy is extracted by selecting the action that maximizes the expected return in each state.
+
 $$
 q(s,a) = \sum_{s',r} p(s',r \mid s,a)
 \left[r + \gamma V(s')\right]
@@ -72,7 +74,7 @@ This step determines the best action for each state using the converged state-va
 
 Value Iteration repeatedly updates the state-value function until convergence. Once the value function converges, the optimal policy is extracted.
 
-\`\`\`  
+``` 
 Initialize Value Function  
 |  
 v  
@@ -91,7 +93,7 @@ Repeat Extract Optimal Policy
 |  
 v  
 Optimal Policy  
-\`\`\`
+```
 
 When the value function converges, the algorithm can extract an optimal policy for the environment.
 
