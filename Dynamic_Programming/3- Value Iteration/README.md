@@ -116,9 +116,9 @@ When the value function converges, the algorithm can extract an optimal policy f
 
 Install the required dependencies:
 
-\`\`\`bash  
+``` 
 pip install dash plotly gymnasium numpy  
-\`\`\`
+```
 
 * * *
 
