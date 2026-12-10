@@ -43,9 +43,9 @@ For each state, the algorithm calculates the expected return of every possible a
 
 The value function is repeatedly updated until the maximum change between successive iterations becomes smaller than a predefined threshold.
 
-```math  
-Delta=\\max\_s|V\_{k+1}(s)-V\_k(s)|  
-```
+$$
+\Delta = \max_s \left| V_{k+1}(s) - V_k(s) \right|
+$$
 
 The stopping condition is:
 
@@ -74,25 +74,25 @@ This step determines the best action for each state using the converged state-va
 
 Value Iteration repeatedly updates the state-value function until convergence. Once the value function converges, the optimal policy is extracted.
 
-``` 
-Initialize Value Function  
-|  
-v  
-Value Update  
-|  
-v  
-Calculate Δ  
-|  
-v  
-Converged?  
-/ \\  
-No Yes  
-| |  
-v v  
-Repeat Extract Optimal Policy  
-|  
-v  
-Optimal Policy  
+```
+Initialize Value Function
+|
+v
+Value Update
+|
+v
+Calculate Δ
+|
+v
+Converged?
+/      \
+No      Yes
+|        |
+v        v
+Repeat  Extract Optimal Policy
+|
+v
+Optimal Policy
 ```
 
 When the value function converges, the algorithm can extract an optimal policy for the environment.
@@ -135,9 +135,9 @@ pip install dash plotly gymnasium numpy
 
 Run the Python script:
 
-\`\`\`bash  
+```  
 python Value\_Iteration.py  
-\`\`\`
+``` 
 
 Replace `Value_Iteration.py` with the actual name of your Python file if necessary.
 
@@ -158,9 +158,7 @@ Possible extensions of this project include:
 - ✅ Repeat value updates until the convergence condition is satisfied.
   
 - ✅ Extract the optimal policy from the converged value function.
-  
-- Add an option to modify the initial value function.
-  
+    
 - Allow users to adjust the discount factor γ.
   
 - ✅ Add a reset button to restart the algorithm.
