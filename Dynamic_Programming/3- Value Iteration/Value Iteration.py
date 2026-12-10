@@ -1,12 +1,17 @@
+from dash import Dash, dcc, html, Input, Output, State, callback
+import plotly.graph_objects as go
+from dash import ctx,no_update
+import gymnasium as gym
+import numpy as np
+import random as random
+
+
 ######################  Description #######################
 
 #        Grilled Word 3x4 Dynamic Programing example
 
 ############################################################
 
-import gymnasium as gym
-import random as random
-import numpy as np
 
 # Environment creation.
 class GridWorld3x4():
@@ -249,6 +254,8 @@ class GridWorld3x4():
         self.env.reset(seed=seed)
         
 
+
+
 v = {
     (0): 0,
     (1): 0,
@@ -265,14 +272,12 @@ v = {
 } 
 
 ########################## Parameters #####################
-theta=0.00001
-
-
 # enviroment
 EnviGridWorld3x4 = GridWorld3x4()
 
 P=EnviGridWorld3x4.env.unwrapped.P    
 
+##########################################################
 ##########################################################
 
 def argmax(q,s):
@@ -291,87 +296,409 @@ def argmax(q,s):
     
     return best_action
 
-#################### Value Iteration ####################
-delta = float("inf")
-while delta >  theta:  # k: Gauss-seidel method
-    
-    delta=0
-    for s in [0,1,2,4,6,8,9,10,11]:
-        
-        v_old= v[s]
 
-        v_all_action = {
+###### Plot grild world 3*4 #####
+fig = go.Figure()
+
+fig.add_shape(type="rect",x0=0,y0=0,x1=1,y1=1,line=dict(color="black", width=3))
+fig.add_shape(type="rect",x0=0,y0=1,x1=1,y1=2,line=dict(color="black", width=3))
+fig.add_shape(type="rect",x0=0,y0=2,x1=1,y1=3,line=dict(color="black", width=3))
+#
+fig.add_shape(type="rect",x0=1,y0=0,x1=2,y1=1,line=dict(color="black", width=3))
+fig.add_shape(type="rect",x0=1,y0=1,x1=2,y1=2,line=dict(color="black", width=3)
+              ,fillcolor="black",)
+fig.add_shape(type="rect",x0=1,y0=2,x1=2,y1=3,line=dict(color="black", width=3),)
+#
+fig.add_shape(type="rect",x0=2,y0=0,x1=3,y1=1,line=dict(color="black", width=3))
+fig.add_shape(type="rect",x0=2,y0=1,x1=3,y1=2,line=dict(color="black", width=3))
+fig.add_shape(type="rect",x0=2,y0=2,x1=3,y1=3,line=dict(color="black", width=3))
+#
+fig.add_shape(type="rect",x0=3,y0=0,x1=4,y1=1,line=dict(color="black", width=3))
+fig.add_shape(type="rect",x0=3,y0=1,x1=4,y1=2,line=dict(color="black", width=3),
+              fillcolor="red")
+fig.add_shape(type="rect",x0=3,y0=2,x1=4,y1=3,line=dict(color="black", width=3),
+              fillcolor="green")
+
+# for text states
+k=0
+for i in [3,2,1]:
+    for ii in [0,1,2,3]:
+        fig.add_annotation(x=ii+ 0.15,y=i- 0.1,text=f"s{k}",showarrow=False,font=dict(size=14))
+        k=k+1
+    
+##
+fig.update_xaxes(range=[0, 4],showticklabels=False,showgrid=False,
+                 zeroline=False,scaleanchor="y",scaleratio=1)
+fig.update_yaxes(range=[0, 3],showticklabels=False,showgrid=False,
+                 zeroline=False)
+fig.update_layout(plot_bgcolor="white",paper_bgcolor="white")
+
+### for text +1 and -1 Reward
+
+fig.add_annotation(x=3.48,y=2.5,text="+1",showarrow=False,font=dict(size=30,color="white"),name="value_s3")
+
+fig.add_annotation(x=3.48,y=1.5,text="-1",showarrow=False,font=dict(size=30,color="white"),name="value_s3")
+
+base_annotations = list(fig.layout.annotations)
+
+
+### To display the Flash Policy in the game
+def display_Flash_Policy(state,policy_pi):
+    
+    
+    
+    # row 0 
+
+    if state==0:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=0.48, y=2.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=0.48, y=2.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=0.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=0.48, y=2.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+            
+    if state==1:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=1.48, y=2.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=1.48, y=2.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=1.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=1.48, y=2.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+            
+    if state==2:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=2.48, y=2.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=2.48, y=2.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=2.48, y=2.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=2.48, y=2.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+       
+            
+    # row 1
+    if state==4:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=0.48, y=1.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=0.48, y=1.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=0.48, y=1.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=0.48, y=1.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+   
+    if state==6:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=2.48, y=1.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=2.48, y=1.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=2.48, y=1.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=2.48, y=1.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+              
+        
+    # row 2
+    if state==8:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=0.48, y=0.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=0.48, y=0.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=0.48, y=0.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=0.48, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+     
+    if state==9:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=1.48, y=0.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=1.48, y=0.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=1.48, y=0.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=1.48, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+   
+    if state==10:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=2.49, y=0.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=2.49, y=0.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=2.49, y=0.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=2.49, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+  
+    if state==11:
+        if policy_pi[state]==0:
+            fig.add_annotation(x=3.49, y=0.55,text="<b> ← </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==1:
+            fig.add_annotation(x=3.49, y=0.55,text="<b> ↓ </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==2:
+            fig.add_annotation(x=3.49, y=0.55,text="<b> → </b>",showarrow=False,font=dict(size=50, color="red"))
+
+        if policy_pi[state]==3:
+            fig.add_annotation(x=3.49, y=0.55,text="<b> ↑ </b>",showarrow=False,font=dict(size=50, color="red"))
+                        
+
+
+#####################
+app = Dash()
+
+app.layout = html.Div([
+    
+
+
+
+    
+    dcc.Graph(
+        id='output1_graph',
+        figure=fig,  
+    style={
+        'width': '99vw',
+        'height': '94vh',
+        'margin': 'auto'
+    }
+    ),
+    
+    html.Div(
+        dcc.Input(
+            id='input1_number',
+            type='number',
+            placeholder='Enter a number',
+            value=0.01
+
+        ),
+        style={
+            # "display": "flex",
+            # "justifyContent": "center",
+            "position": "fixed",
+            # "bottom": "55px",
+            # "width": "100%"
+            
+            "left": "750px",
+            "top": "520px"
+        }
+    ),
+    
+    html.Div(
+        html.Button("Run Policy Iteration", n_clicks=0, id="input2_button_enter", style={
+                "fontSize": "20px",
+                "padding": "10px 25px"}),
+        style={
+            # "display": "flex",
+            # "justifyContent": "center",
+            "position": "fixed",
+            "bottom": "8px",
+            "right": "400px",
+
+            # "width": "100%"
+        }
+        ),
+    
+    html.Div(
+        html.Button("Reset Policy", n_clicks=0, id="Button_Reset_Policy", style={
+            "fontSize": "20px",
+            "padding": "10px 25px"
+        }),
+        style={
+            "position": "fixed",
+            "bottom": "8px",
+            "right": "800px",
+        }
+    ),
+    
+
+    
+
+    
+    dcc.Store(
+            id="policy_stable_store",
+            data=False
+        ),
+    
+    html.Div(
+        "The threshold at which the algorithm stops: θ = ",
+            style={
+        "position": "fixed",
+        "left": "435px",
+        "top": "520px"
+    }
+
+    ),
+            
+
+])
+
+@callback(
+    
+    Output('output1_graph', 'figure'),
+
+    Input('input2_button_enter', 'n_clicks'),
+    State("input1_number", "value"),
+    Input('Button_Reset_Policy', 'n_clicks'), # input6 buttun Reset
+
+)
+
+
+def function(input2_button_enter,input1_number,Button_Reset_Policy):
+
+    
+    # when button "Run Policy Iteration"  click
+    if ctx.triggered_id == "input2_button_enter":
+        
+        theta=input1_number
+
+        #################### Value Iteration ####################
+        delta = float("inf")
+        while delta >  theta:  # k: Gauss-seidel method
+            
+            delta=0
+            for s in [0,1,2,4,6,8,9,10,11]:
+                
+                v_old= v[s]
+
+                v_all_action = {
+                    (0): 0,
+                    (1): 0,
+                    (2): 0,
+                    (3): 0, 
+                } 
+                
+                for a in [0,1,2,3]:
+                    
+                    v_new=0
+
+                    for prob, s_prime, reward, done in P[s][a]:
+                        v_new= v_new+ prob*(reward+v[(s_prime)])
+                        
+                    v_all_action[a]=v_new
+                    
+                max_v= max(v_all_action.values())
+                v[(s)]=max_v
+                
+                # Maximum change in V(s) across all states
+                delta = max(delta, abs(v_old - max_v))
+
+
+        ############ Optimal Policy ####################     
+        policy_pi = {
+            (0): [],
+            (1): [],
+            (2): [],
+            (4): [],
+            (6): [],
+            (8): [],
+            (9): [],
+            (10): [],
+            (11): [], 
+        } 
+        
+        for s in [0,1,2,4,6,8,9,10,11]:
+        
+            
+            q=[]
+            for a in [0,1,2,3]:
+                
+                q_s_a=0   
+                for prob, s_prime, reward, done in P[s][a]:
+                    q_s_a= q_s_a+ prob*(reward+v[s_prime])
+                       
+                q.append(q_s_a)
+            
+            policy_pi[s]= argmax(q,s)
+        
+            
+            
+
+          
+      
+        # for plot fig
+        fig.layout.annotations = list(base_annotations)
+        for state in [0,1,2,4,6,8,9,10,11]:
+            display_Flash_Policy(state, policy_pi)
+
+      
+        output1_graph=fig        
+
+        return (output1_graph)
+
+
+
+        
+        
+    
+    
+    # when button "Reset Policy"  click
+    if ctx.triggered_id== "Button_Reset_Policy":
+        
+        
+        # Reset State Values
+        v.clear()
+
+        v.update({
             (0): 0,
             (1): 0,
             (2): 0,
-            (3): 0, 
-        } 
+            (3): 0,
+            (4): 0,
+            (5): 0,
+            (6): 0,
+            (7): 0,
+            (8): 0,
+            (9): 0,
+            (10): 0,
+            (11): 0, 
+        })
         
-        for a in [0,1,2,3]:
-            
-            v_new=0
-
-            for prob, s_prime, reward, done in P[s][a]:
-                v_new= v_new+ prob*(reward+v[(s_prime)])
-                
-            v_all_action[a]=v_new
-            
-        max_v= max(v_all_action.values())
-        v[(s)]=max_v
+        # Reset Delta
+        delta = float("inf")  
         
-        # Maximum change in V(s) across all states
-        delta = max(delta, abs(v_old - max_v))
 
+        # Clear previous arrows
+        fig.layout.annotations = list(base_annotations)
 
-
-
-
-############ Optimal Policy ####################     
-policy_pi = {
-    (0): [],
-    (1): [],
-    (2): [],
-    (4): [],
-    (6): [],
-    (8): [],
-    (9): [],
-    (10): [],
-    (11): [], 
-} 
-
-for s in [0,1,2,4,6,8,9,10,11]:
-
+        # Stop interval until Run is clicked again
     
-    q=[]
-    for a in [0,1,2,3]:
-        
-        q_s_a=0   
-        for prob, s_prime, reward, done in P[s][a]:
-            q_s_a= q_s_a+ prob*(reward+v[s_prime])
-               
-        q.append(q_s_a)
-    
-    policy_pi[s]= argmax(q,s)
-
-
-#### Display the Final Policy
-for s in [0,1,2,4,6,8,9,10,11]:
-    
-    if policy_pi[s]==0:
-        policy_pi[s]="←"
-
-    if policy_pi[s]==1:
-        policy_pi[s]="↓"
-
-    if policy_pi[s]==2:
-        policy_pi[s]="→"
-
-    if policy_pi[s]==3:
-        policy_pi[s]="↑"
-
-print("policy_pi=",policy_pi)
+        return (fig)
 
 
 
 
+    return no_update
 
+if __name__ == '__main__':
+    app.run(
+        debug=False,
+        port=8051
+    )
