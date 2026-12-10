@@ -326,7 +326,7 @@ while delta >  theta:  # k: Gauss-seidel method
 
 
 
-############ Optimal Policy     
+############ Optimal Policy ####################     
 policy_pi = {
     (0): [],
     (1): [],
