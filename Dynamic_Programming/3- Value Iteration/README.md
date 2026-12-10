@@ -23,7 +23,7 @@ The algorithm consists of the following main steps:
 The state-value function is initially assigned a value for each state.
 
 ```math   
-V\_0(s)=0  
+V_0(s)=0  
 ```
 
 Terminal states, such as the goal and the hole, are handled according to the environment's terminal-state conditions.
@@ -136,7 +136,7 @@ pip install dash plotly gymnasium numpy
 Run the Python script:
 
 ```  
-python Value\_Iteration.py  
+python Value_Iteration.py  
 ``` 
 
 Replace `Value_Iteration.py` with the actual name of your Python file if necessary.
