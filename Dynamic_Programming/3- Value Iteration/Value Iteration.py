@@ -540,12 +540,6 @@ app.layout = html.Div([
     
 
     
-
-    
-    dcc.Store(
-            id="policy_stable_store",
-            data=False
-        ),
     
     html.Div(
         "The threshold at which the algorithm stops: θ = ",
